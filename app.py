@@ -47,6 +47,14 @@ CLASSES = meta["class_names"]
 N_IN = meta["n_input"]
 
 with st.sidebar:
+    st.subheader("Identitas Kelompok")
+    st.markdown("""
+**Kelompok 6 — Kelas TI-C8**
+- I Gede Arya Saputra (`434241127`)
+- Ryan Ermaulid Apriansyah (`434241129`)
+- Roisatul Ummah (`434241130`)
+""")
+    st.divider()
     st.header("Model terpakai")
     st.write(f"**{meta['best_scenario']}**")
     st.write(f"Ekstraksi fitur: {'PCA' if meta['use_pca'] else 'tidak'}")
@@ -106,31 +114,61 @@ with tab1:
         c1, c2 = st.columns([2, 1])
         with c1:
             fig, ax = plt.subplots(figsize=(8, 3))
-            ax.plot(X[i]); ax.set_xlabel("sampel (125 Hz)"); ax.set_ylabel("amplitudo")
-            ax.set_title(f"Sinyal #{i}")
+            ax.plot(X[i], linewidth=1.5)
+            ax.set_xlabel("Sampel (125 Hz)")
+            ax.set_ylabel("Amplitudo")
+            ax.set_title(f"Sinyal ECG #{i} — Prediksi: {CLASSES[pred[i]]}")
+            ax.grid(True, linestyle="--", alpha=0.4)
             st.pyplot(fig)
             plt.close(fig)
         with c2:
             st.write("Probabilitas per kelas")
             st.bar_chart(pd.DataFrame({"probabilitas": proba[i]}, index=[c.split()[0] for c in CLASSES]))
-        st.dataframe(out, width="stretch")
+        st.dataframe(out, use_container_width=True)
         st.download_button("Unduh hasil prediksi (CSV)", out.to_csv(index=False), "prediksi.csv")
+
+        with st.expander("Penjelasan Singkat Kelas Detak Jantung (N, S, V, F, Q)"):
+            st.markdown("""
+- **N (Normal):** Detak jantung normal dan teratur.
+- **S (Supraventricular):** Detak tambahan/tidak teratur yang berasal dari bilik atas jantung (serambi).
+- **V (Ventricular):** Detak tambahan/tidak teratur yang berasal dari bilik bawah jantung (ventrikel).
+- **F (Fusion):** Detak gabungan antara detak normal dan detak tidak normal yang terjadi bersamaan.
+- **Q (Unknown / Paced):** Detak yang tidak dapat dikategorikan ke kelas lain atau berasal dari alat pacu jantung.
+""")
 
 with tab2:
     p = os.path.join(ART, "hasil_skenario.csv")
     if os.path.exists(p):
         res = pd.read_csv(p, index_col=0)
-        st.dataframe(res, width="stretch")
+        st.subheader("Tabel Perbandingan 6 Skenario")
+        st.dataframe(res, use_container_width=True)
+        st.subheader("Perbandingan Metrik Evaluasi")
         st.bar_chart(res[["Akurasi", "Recall (macro)", "F1 (macro)", "AUC (OvR macro)"]])
+        st.subheader("Perbandingan Waktu Komputasi")
         st.bar_chart(res[["Waktu training (s)", "Waktu testing (s)"]])
     else:
         st.info("hasil_skenario.csv belum ada.")
 
 with tab3:
+    st.subheader("Identitas Kelompok")
     st.markdown("""
-**Alur:** Cek missing value → MinMaxScaler → (PCA) → (SMOTE / RUS, hanya data train) → LSTM → evaluasi.
+**Kelompok 6 — Kelas TI-C8**
+- I Gede Arya Saputra (`434241127`)
+- Ryan Ermaulid Apriansyah (`434241129`)
+- Roisatul Ummah (`434241130`)
+""")
+    st.subheader("Penjelasan Kelas Detak Jantung (AAMI EC57)")
+    st.markdown("""
+Model ini mengelompokkan sinyal detak jantung (ECG) ke dalam 5 kategori utama:
+- **N (Normal):** Detak jantung normal dan sehat dengan irama teratur.
+- **S (Supraventricular ectopic):** Detak jantung prematur/tambahan yang muncul lebih awal dari bilik atas jantung (atrium/serambi).
+- **V (Ventricular ectopic):** Detak jantung prematur/tambahan yang berasal dari bilik bawah jantung (ventrikel), biasanya terlihat lebih lebar pada grafik ECG.
+- **F (Fusion):** Detak gabungan yang terjadi ketika sinyal detak normal dan detak ventrikel muncul pada waktu yang hampir bersamaan.
+- **Q (Unknown / Paced):** Detak yang bentuknya tidak teridentifikasi ke dalam empat kelas di atas, atau detak yang dihasilkan oleh alat pacu jantung (*pacemaker*).
+""")
+    st.subheader("Alur Pemrosesan")
+    st.markdown("""
+Cek missing value → MinMaxScaler → (PCA) → (SMOTE / RUS, hanya data train) → LSTM → evaluasi.
 
-**Kelas (AAMI EC57):** N = normal, S = supraventricular ectopic, V = ventricular ectopic, F = fusion, Q = unknown/paced.
-
-Aplikasi ini untuk keperluan tugas akademik, bukan alat diagnosis medis.
+*Catatan: Aplikasi ini dibuat untuk keperluan tugas akademik, bukan sebagai alat diagnosis medis.*
 """)
