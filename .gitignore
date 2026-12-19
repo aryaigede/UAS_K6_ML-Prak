@@ -1,0 +1,12 @@
+# Dataset (terlalu besar untuk GitHub, diunduh otomatis dari Kaggle oleh notebook)
+mitbih_*.csv
+data/
+
+# Environment & cache
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# File lokal editor
+.github/
+.vscode/

@@ -1,0 +1,25 @@
+{
+  "best_scenario": "Skenario 1",
+  "use_pca": false,
+  "imbalanced": "-",
+  "class_names": [
+    "N (Normal)",
+    "S (Supraventricular)",
+    "V (Ventricular)",
+    "F (Fusion)",
+    "Q (Unknown)"
+  ],
+  "n_input": 187,
+  "params": {
+    "units": 64,
+    "lr": 0.0005,
+    "batch_size": 64
+  },
+  "metrics": {
+    "Akurasi": 0.9746916400182731,
+    "Presisi (macro)": 0.9287916363971155,
+    "Recall (macro)": 0.8289449356780395,
+    "F1 (macro)": 0.8705993564299476,
+    "AUC (OvR macro)": 0.9868077255064105
+  }
+}
