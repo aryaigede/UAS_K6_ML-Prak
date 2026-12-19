@@ -152,7 +152,7 @@ with tab2:
 with tab3:
     st.subheader("Identitas Kelompok")
     st.markdown("""
-**Kelompok 6 — Kelas TI-C8**
+**Kelompok 6 - Kelas TI-C8**
 - I Gede Arya Saputra (`434241127`)
 - Ryan Ermaulid Apriansyah (`434241129`)
 - Roisatul Ummah (`434241130`)
