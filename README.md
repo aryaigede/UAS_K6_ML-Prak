@@ -1,6 +1,6 @@
 # UAS Praktikum Machine Learning 2026/2027
 
-Klasifikasi detak jantung (ECG) dengan **LSTM**, ekstraksi fitur **PCA**, penanganan imbalanced **SMOTE** dan **Random Under-Sampling (RUS)**.
+Soal yang di amabil adalah BAGIAN I: KLASIFIKASI DENGAN DEEP LEARNING (LSTM). Kami melakukan klasifikasi detak jantung (ECG) dengan **LSTM**, ekstraksi fitur **PCA**, penanganan imbalanced **SMOTE** dan **Random Under-Sampling (RUS)**.
 
 ## Dataset
 
